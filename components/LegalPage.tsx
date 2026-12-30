@@ -10,11 +10,15 @@ import { slugify } from "@/lib/site";
 export default function LegalPage({
   title,
   updated,
+  effective,
   sections,
   children,
 }: {
   title: string;
   updated: string;
+  /* When the wording posted on `updated` takes effect, if later (the Terms
+     promise 7 days' notice of material changes). */
+  effective?: string;
   sections: string[];
   children: ReactNode;
 }) {
@@ -47,6 +51,12 @@ export default function LegalPage({
               <svg aria-hidden width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
               Last updated {updated}
             </span>
+            {effective && (
+              <span className="inline-flex items-center gap-1.5 bg-surface border border-line rounded-full px-3 py-1.5 text-muted">
+                <svg aria-hidden width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>
+                Takes effect {effective}
+              </span>
+            )}
             <span className="inline-flex items-center gap-1.5 bg-surface border border-line rounded-full px-3 py-1.5 text-muted">
               <svg aria-hidden width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
               Governed by the laws of Ghana

@@ -10,10 +10,10 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://swift.seatonlogistics.com"),
-  title: "Seaton Swift | Ghana's Fastest Delivery Network",
+  title: "Seaton Swift | Deliveries and Rides in Ghana",
   description:
-    "Connect your shop to verified riders. Get anything delivered across Ghana in minutes. Seaton Swift is the delivery platform built for Ghanaian businesses.",
-  keywords: "delivery Ghana, Kumasi delivery, Seaton Swift, motorcycle delivery, last-mile delivery Ghana",
+    "Send a delivery or book a ride with verified riders and drivers across Ghana. Matched in minutes, tracked live, built for Ghanaian businesses and the people they serve.",
+  keywords: "delivery Ghana, Kumasi delivery, ride Kumasi, car ride Kumasi, okada ride, pragya ride, Seaton Swift, motorcycle delivery, last-mile delivery Ghana",
   // Static export writes both /about.html and /about/index.html for each route.
   // Without a canonical, that is two crawlable URLs for one page — the classic
   // way to split your own ranking signal. Each page overrides this with its own.
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Seaton Swift | Delivered. Swift.",
-    description: "Ghana's fastest delivery network. Connect your shop to verified riders.",
+    description: "Deliveries and rides across Ghana, with verified riders and drivers.",
     type: "website",
     locale: "en_GH",
     siteName: "Seaton Swift",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Seaton Swift | Delivered. Swift.",
-    description: "Ghana's fastest delivery network.",
+    description: "Deliveries and rides across Ghana.",
   },
 };
 

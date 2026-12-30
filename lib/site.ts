@@ -75,23 +75,26 @@ export interface StoreApp {
   qr: string;
 }
 
+// Renamed 29 Dec 2026: the merchant app (shops and passengers) is Seaton Swift,
+// the rider app (riders and drivers) is Seaton Pro. Store ids, bundle ids and
+// Play packages are unchanged; Apple reads the id, not the words in the link.
 export const APPS: Record<AppKey, StoreApp> = {
   shop: {
     key: "shop",
-    name: "Swift Merchant",
-    audience: "For shops",
-    blurb: "Post a delivery, watch it move on the map, and settle one commission a week.",
-    ios: "https://apps.apple.com/gh/app/swift-merchant/id6804503568",
+    name: "Seaton Swift",
+    audience: "For shops and passengers",
+    blurb: "Send a delivery or book a ride, and watch every trip move on the map.",
+    ios: "https://apps.apple.com/gh/app/seaton-swift/id6804503568",
     android: SHOP_ON_PLAY ? playUrl("com.seatonlogistics.merchant") : null,
     androidPackage: "com.seatonlogistics.merchant",
     qr: "/qr-merchant.svg",
   },
   rider: {
     key: "rider",
-    name: "Seaton Swift",
-    audience: "For riders",
-    blurb: "Take deliveries near you, follow your earnings, and get paid every week.",
-    ios: "https://apps.apple.com/gh/app/seaton-swift/id6804503774",
+    name: "Seaton Pro",
+    audience: "For riders and drivers",
+    blurb: "Take deliveries and rides near you, and follow your earnings.",
+    ios: "https://apps.apple.com/gh/app/seaton-pro/id6804503774",
     android: RIDER_ON_PLAY ? playUrl("com.seatonlogistics.swift") : null,
     androidPackage: "com.seatonlogistics.swift",
     qr: "/qr-swift.svg",
@@ -107,6 +110,18 @@ export const SERVICES: Record<ServiceKey, { label: string; blurb: string; commis
   swift: { label: "Swift", blurb: "Parcels, food & documents on a motorbike", commission: 10 },
   carry: { label: "Carry", blurb: "Bulk loads on an aboboyaa or small truck", commission: 12 },
   move:  { label: "Move",  blurb: "Full relocations by truck, helpers optional", commission: 12 },
+};
+
+// Rides (1.3.0). Booked in Seaton Swift, driven in Seaton Pro. The
+// commission is published; fares never are.
+export const RIDE_COMMISSION = 10;
+// The car leads (Richmond, 29 Dec 2026), in the app's Choose a ride order:
+// Glide, Okada, Pragya. Pages list RIDES in this key order.
+export type RideKey = "car" | "okada" | "pragya";
+export const RIDES: Record<RideKey, { name: string; kind: string; blurb: string }> = {
+  car:    { name: "Glide",  kind: "Car",       blurb: "A comfortable closed car for you and your bags, rain or shine." },
+  okada:  { name: "Okada",  kind: "Motorbike", blurb: "The quickest way through traffic, for one passenger." },
+  pragya: { name: "Pragya", kind: "Tricycle",  blurb: "Room for a few passengers and their bags." },
 };
 
 /** "6. Commission and Payment" → "6-commission-and-payment" (anchor ids). */

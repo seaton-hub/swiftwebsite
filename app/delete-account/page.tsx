@@ -5,7 +5,7 @@ import { GENERAL_EMAIL } from "@/lib/site";
 
 const title = "Delete Your Account | Seaton Swift";
 const description =
-  "Delete your Seaton Swift rider or merchant account, and see exactly what is deleted and what is kept.";
+  "Delete your Seaton Swift or Seaton Pro account, and see exactly what is deleted and what is kept.";
 
 // Must stay publicly indexable: Google Play requires a reachable account-deletion
 // URL for any app that creates accounts.

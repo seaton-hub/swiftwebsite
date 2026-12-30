@@ -5,13 +5,15 @@ import Link from "next/link";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 
-/* Four links, and none of them is the download.
+/* Five links, and none of them is the download.
  *
  * These are places to READ about Seaton. Getting the app is an action, and an
  * action listed among them reads as a fifth topic and competes with the pill
  * beside it. The pill is the download now — which also retires a duplicate:
- * it used to point at /for-shops, the same page as the "Shops" link. */
+ * it used to point at /for-shops, the same page as the "Shops" link.
+ * Rides came first in the row from 1.3.0, as the newest thing we do. */
 const links = [
+  { label: "Rides", href: "/rides" },
   { label: "Shops", href: "/for-shops" },
   { label: "Riders", href: "/for-riders" },
   { label: "About", href: "/about" },

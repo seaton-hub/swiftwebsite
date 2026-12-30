@@ -6,6 +6,7 @@ const cols = [
   {
     heading: "Platform",
     links: [
+      { label: "Rides", href: "/rides" },
       { label: "Shops", href: "/for-shops" },
       { label: "Riders", href: "/for-riders" },
       { label: "How It Works", href: "/#how-it-works" },
@@ -54,7 +55,7 @@ export default function Footer() {
             <Logo />
             <p className="mt-4 text-ink text-sm font-semibold">Delivered. Swift.</p>
             <p className="mt-2 text-muted text-xs leading-relaxed">
-              Ghana&apos;s fastest delivery network, connecting shops to verified riders across the Ashanti Region.
+              Deliveries and rides across the Ashanti Region, with verified riders and drivers.
             </p>
             <div className="flex gap-2.5 mt-5">
               {socials.map((s) => (

@@ -30,7 +30,7 @@ export const organizationSchema = {
   logo: `${SITE_URL}/logo-mark.png`,
   image: `${SITE_URL}/opengraph-image.jpg`,
   description:
-    "Seaton Swift is a Ghanaian last-mile delivery marketplace connecting shops to verified motorcycle, tricycle and truck riders, with live tracking and a price shown before you confirm.",
+    "Seaton Swift is a Ghanaian delivery and ride marketplace connecting shops and passengers to verified motorcycle, tricycle, car and truck riders, with live tracking and a price shown before you confirm.",
   // No `telephone` — email is the only published contact channel, and
   // structured data must not advertise a route the site itself does not offer.
   email: GENERAL_EMAIL,

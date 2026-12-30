@@ -6,9 +6,9 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema, appsSchema } from "@/lib/seo";
 import { APP_LIST } from "@/lib/site";
 
-const title = "Download Seaton Swift | Ghana delivery app for shops and riders";
+const title = "Download Seaton Swift | Ghana app for deliveries and rides";
 const description =
-  "Get the Seaton Swift apps on iPhone and Android. Swift Merchant for shops sending deliveries, Seaton Swift for riders earning on their own schedule.";
+  "Get the apps on iPhone and Android: Seaton Swift to send deliveries and book rides, Seaton Pro for riders and drivers earning on their own schedule.";
 
 export const metadata: Metadata = {
   title,
@@ -35,8 +35,8 @@ export default function DownloadPage() {
 
       <PageHero
         title="Two apps, one"
-        accent="delivery network."
-        subtitle="Pick the one that matches what you do. Both are free, and you sign up inside the app."
+        accent="network."
+        subtitle="Pick the one that matches what you do: send and ride, or deliver and drive. Both are free, and you sign up inside the app."
       />
 
       {/* ── Why this section carries its own ground ─────────────────────────

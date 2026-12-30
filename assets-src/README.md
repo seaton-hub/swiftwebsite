@@ -27,3 +27,18 @@ Run it from `website/`:
 
 Re-run it if the tagline, logo or photo changes. The matching
 `app/*-image.alt.txt` files hold the alt text and are edited by hand.
+
+## App screens on /rides
+
+`screens/make-screens.js` builds the six Seaton Swift screens in the /rides
+showcase (`components/RideShowcase.tsx`) from the merchant app's own layout,
+words, pictures and icon fonts, on real Kumasi streets from OpenStreetMap
+(`screens/map.js`, in the app's dark map colours). Fares are blurred. It writes
+`public/screens/rides/*.webp`. Run it from `website/` with an Overpass export
+(the query is at the top of `map.js`; the export is not kept in git):
+
+    node assets-src/screens/make-screens.js path/to/kumasi.json
+
+If a ride screen changes in the app, change it in `make-screens.js` and run it
+again. `screens/out/` holds an HTML and PNG copy of each screen for checking.
+Roboto is in `screens/fonts/` (SIL Open Font License, `OFL.txt`).

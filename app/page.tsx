@@ -8,8 +8,8 @@ import StoreButtons from "@/components/StoreButtons";
 import BusinessMarquee from "@/components/BusinessMarquee";
 
 export const metadata: Metadata = {
-  title: "Seaton Swift | Ghana's Fastest Delivery Network",
-  description: "Connect your shop to verified riders. Get anything delivered across Ghana in minutes.",
+  title: "Seaton Swift | Deliveries and Rides in Ghana",
+  description: "Send a delivery or book a ride. Verified riders and drivers across Ghana, matched in minutes and tracked live.",
 };
 
 // Store links come from lib/site.ts — the single source of truth. This page
@@ -168,6 +168,12 @@ function HeroArt() {
 
 const services = [
   {
+    tag: "RIDE",
+    title: "Rides by car, Okada or Pragya",
+    desc: "Book a ride across town. See your driver, the vehicle and its plate before you get in, and pay cash at the end.",
+    icon: <><path d="M3 13l2-5.2A2 2 0 016.9 6.5h10.2A2 2 0 0119 7.8L21 13v4h-2M5 17H3v-4h18" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /></>,
+  },
+  {
     tag: "SWIFT",
     title: "Everyday parcels & food",
     desc: "Documents, meals, and small packages on motorbikes, matched to the nearest rider and delivered across town in minutes.",
@@ -192,7 +198,7 @@ const businessTypes = ["Restaurants", "Pharmacies", "Supermarkets", "Fashion Sho
 const features = [
   {
     title: "Verified Riders",
-    desc: "Every rider is ID-verified, trained, and rated. You always know exactly who is handling your delivery.",
+    desc: "Every rider and driver is ID-verified and rated. You always know exactly who is handling your delivery or driving you.",
     icon: <><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="M9 12l2 2 4-4" /></>,
   },
   {
@@ -202,17 +208,17 @@ const features = [
   },
   {
     title: "Transparent Pricing",
-    desc: "You see the price before you post. On Swift it never changes. On Carry and Move, a travel fee can be added if the nearest truck is far away, and the app shows the most it can be before you book.",
+    desc: "You see the price before you post a delivery or book a ride. On Swift it never changes. On Carry and Move, a travel fee can be added if the nearest truck is far away, and the app shows the most it can be before you book.",
     icon: <><line x1="12" y1="1" x2="12" y2="23" /><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" /></>,
   },
   {
     title: "Instant Matching",
-    desc: "Post a delivery and get matched to the nearest available rider in under two minutes, fairly and never at random.",
+    desc: "Post a delivery or book a ride and get matched to the nearest available rider in under two minutes, fairly and never at random.",
     icon: <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />,
   },
   {
     title: "Pay Your Way",
-    desc: "Collect on delivery by cash or Mobile Money: MTN, Telecel, and AT. Fares and payouts are tracked cleanly for you.",
+    desc: "Collect on delivery by cash or Mobile Money: MTN, Telecel, and AT. Rides are paid in cash. Fares and payouts are tracked cleanly for you.",
     icon: <><rect x="2" y="6" width="20" height="13" rx="2.5" /><path d="M2 10h20M6 15h4" /></>,
   },
   {
@@ -233,16 +239,19 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto px-5 py-20 w-full grid lg:grid-cols-2 gap-12 items-center relative">
           <div>
             <h1 className="text-4xl sm:text-5xl lg:text-[3.7rem] font-extrabold leading-[1.05] tracking-tight mb-5 text-white drop-shadow-sm">
-              Anything, anywhere,<br />
-              <span className="text-brand">delivered swiftly.</span>
+              Deliveries and rides,<br />
+              <span className="text-brand">done swiftly.</span>
             </h1>
             <p className="text-white/85 text-lg leading-relaxed mb-8 max-w-lg">
-              Seaton Swift connects your shop to verified riders across Ghana. Post a delivery, get matched in minutes, and track every step, from pickup to doorstep.
+              Seaton Swift connects you to verified riders and drivers across Ghana. Send a delivery or book a car, an Okada or a Pragya, get matched in minutes, and track every step.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3.5">
-              <Link href="/for-shops" className="inline-flex items-center justify-center gap-2 bg-brand-fill hover:bg-brand-fill-hover text-brand-ink font-semibold px-7 py-3.5 rounded-xl text-sm transition-colors shadow-(--shadow-brand)">
-                Get Started as a Shop
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3.5">
+              <Link href="/rides" className="inline-flex items-center justify-center gap-2 bg-brand-fill hover:bg-brand-fill-hover text-brand-ink font-semibold px-7 py-3.5 rounded-xl text-sm transition-colors shadow-(--shadow-brand)">
+                Book a Ride
                 <svg aria-hidden width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+              </Link>
+              <Link href="/for-shops" className="inline-flex items-center justify-center border border-white/30 bg-white/10 backdrop-blur hover:bg-white/20 text-white font-semibold px-7 py-3.5 rounded-xl text-sm transition-colors">
+                Send a Delivery
               </Link>
               <Link href="/for-riders" className="inline-flex items-center justify-center border border-white/30 bg-white/10 backdrop-blur hover:bg-white/20 text-white font-semibold px-7 py-3.5 rounded-xl text-sm transition-colors">
                 Become a Rider
@@ -280,12 +289,12 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto px-5">
           <ScrollReveal>
             <div className="text-center mb-16">
-              <span className="text-brand-text text-xs font-semibold uppercase tracking-widest">One app, three ways to move</span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold mt-2">From a hot meal to a whole house</h2>
-              <p className="text-muted mt-3 max-w-xl mx-auto">Whatever the size of the job, there&apos;s a Seaton Swift service for it, all in the same app.</p>
+              <span className="text-brand-text text-xs font-semibold uppercase tracking-widest">One app, four ways to move</span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold mt-2">From a quick ride to a whole house</h2>
+              <p className="text-muted mt-3 max-w-xl mx-auto">Whatever needs moving, you included, there&apos;s a Seaton Swift service for it, all in the same app.</p>
             </div>
           </ScrollReveal>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {services.map((s) => (
               <ScrollReveal key={s.tag}>
                 <div className="group relative bg-surface border border-line rounded-2xl p-8 h-full transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/40 hover:shadow-(--shadow-md)">
@@ -308,8 +317,8 @@ export default function HomePage() {
           <ScrollReveal>
             <div className="text-center mb-16">
               <span className="text-brand-text text-xs font-semibold uppercase tracking-widest">Simple Process</span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold mt-2">How Seaton Swift works</h2>
-              <p className="text-muted mt-3 max-w-lg mx-auto">Three steps between you and a completed delivery. No calls, no waiting, no guessing.</p>
+              <h2 className="text-3xl sm:text-4xl font-extrabold mt-2">How a delivery works</h2>
+              <p className="text-muted mt-3 max-w-lg mx-auto">Three steps between you and a completed delivery. No calls, no waiting, no guessing. Booking a ride? <Link href="/rides#how" className="text-brand-text font-semibold hover:underline">See how rides work</Link>.</p>
             </div>
           </ScrollReveal>
           <div className="grid md:grid-cols-3 gap-6">
@@ -339,12 +348,12 @@ export default function HomePage() {
           <ScrollReveal>
             <div>
               <span className="text-brand-text text-xs font-semibold uppercase tracking-widest">Seaton Swift in motion</span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold mt-2 mb-4">A delivery network you can see</h2>
+              <h2 className="text-3xl sm:text-4xl font-extrabold mt-2 mb-4">Deliveries and rides you can see</h2>
               <p className="text-muted leading-relaxed mb-6">
-                From the busiest market to a quiet neighbourhood, Seaton Swift keeps your city moving, and you always know where your package is.
+                From the busiest market to a quiet neighbourhood, Seaton Swift keeps your city moving, and you always know where your package or your ride is.
               </p>
               <ul className="space-y-3">
-                {["Trusted riders across the Ashanti Region", "Businesses of every size, one platform", "Every parcel tracked to the doorstep"].map((t) => (
+                {["Trusted riders and drivers across the Ashanti Region", "Businesses of every size, one platform", "Every parcel and every ride tracked live"].map((t) => (
                   <li key={t} className="flex items-center gap-3 text-sm">
                     <span className="w-5 h-5 shrink-0 rounded-full bg-brand/12 flex items-center justify-center"><IconCheck /></span>
                     <span className="text-ink font-medium">{t}</span>
@@ -406,8 +415,8 @@ export default function HomePage() {
             <div className="bg-surface border border-line rounded-3xl p-10 md:p-14 grid md:grid-cols-2 gap-10 items-center shadow-(--shadow-md)">
               <div>
                 <span className="text-brand-text text-xs font-semibold uppercase tracking-widest">For Riders</span>
-                <h2 className="text-3xl sm:text-4xl font-extrabold mt-2 mb-4">Turn your bike into a business</h2>
-                <p className="text-muted leading-relaxed mb-8">Join verified riders already earning on Seaton Swift. Work your own hours, set your own pace, and keep up to <span className="text-ink font-semibold">90% of every fare</span>. Our commission starts at just 10%, with no hidden cuts.</p>
+                <h2 className="text-3xl sm:text-4xl font-extrabold mt-2 mb-4">Turn your bike or car into a business</h2>
+                <p className="text-muted leading-relaxed mb-8">Join verified riders and drivers already earning on Seaton Swift. Take deliveries, rides or both, work your own hours, and keep up to <span className="text-ink font-semibold">90% of every fare</span>. Our commission starts at just 10%, with no hidden cuts.</p>
                 <div className="flex flex-col gap-3 mb-8">
                   {[
                     { stat: "Up to 90%", label: "Of every fare, commission starts at just 10%" },
@@ -483,7 +492,7 @@ export default function HomePage() {
                 <div className="text-center md:text-left">
                   <span className="inline-block bg-black/20 text-brand-ink text-xs font-semibold px-3 py-1 rounded-full mb-4">Now on the App Store and Google Play</span>
                   <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-ink mb-3">Download Seaton Swift</h2>
-                  <p className="text-brand-ink text-lg mb-8 max-w-md mx-auto md:mx-0">Two apps: one for the shop sending the delivery, one for the rider making it.</p>
+                  <p className="text-brand-ink text-lg mb-8 max-w-md mx-auto md:mx-0">Two apps: Seaton Swift to send a delivery or book a ride, Seaton Pro for riders and drivers.</p>
 
                   {/* Two apps, two sets of buttons. This block used to offer a
                       single "download" for both audiences, which meant a shop

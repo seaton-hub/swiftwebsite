@@ -52,7 +52,7 @@ export default function CookiePolicyPage() {
       </Section>
 
       <Section title="4. Our Apps">
-        <p>The Seaton Swift and Swift Merchant apps do not use cookies. They keep your sign-in in your phone&apos;s secure storage so you stay signed in, and remember a few settings on the phone itself. They contain no analytics, advertising or crash-reporting software, as our <a href="/privacy-policy" className="text-brand-text hover:underline">Privacy Policy</a> explains.</p>
+        <p>The Seaton Swift and Seaton Pro apps do not use cookies. They keep your sign-in in your phone&apos;s secure storage so you stay signed in, and remember a few settings on the phone itself. They contain no analytics, advertising or crash-reporting software, as our <a href="/privacy-policy" className="text-brand-text hover:underline">Privacy Policy</a> explains.</p>
       </Section>
 
       <Section title="5. Links to Other Sites">

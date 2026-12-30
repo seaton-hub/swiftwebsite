@@ -2,10 +2,15 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import RideTrackingView, { type RideTracking } from "@/components/RideTrackingView";
+import TrackReportForm from "@/components/TrackReportForm";
+import { API_URL, POLL_MS, distanceWords, haversineKm, mapsUrl, type LatLng } from "@/lib/track";
 
 /* Customer delivery tracking + issue reporting.
 
-   Reached only from the link in the pickup SMS: swift.seatonlogistics.com/t?c=<token>
+   Reached from the link in the pickup SMS: swift.seatonlogistics.com/t?c=<token>
+   A ride's link (Share trip, or the SMS to someone booked for) comes here too:
+   the server marks it kind "ride" and RideTrackingView shows it.
    The token is the sole credential — the end customer has no account — so this
    view shows exactly what the backend chooses to return and asks for nothing.
 
@@ -20,19 +25,8 @@ import { useSearchParams } from "next/navigation";
    question people actually have — "how far away are they" — and "Open in Maps"
    hands the coordinates to the map app already on their phone. */
 
-// Falls back to the LIVE backend, not localhost. This page is a static export
-// served from swift.seatonlogistics.com to end customers on their own phones —
-// a localhost default there is unreachable and surfaces as "We couldn't reach
-// Seaton Swift". The env var still wins when set (e.g. a staging build); the
-// URL is public (the mobile apps ship it too), so hardcoding the fallback leaks
-// nothing and makes a forgotten build-time env var non-fatal.
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.seatonlogistics.com";
-
-const POLL_MS = 20_000;
-
-type LatLng = { latitude: number; longitude: number };
-
 type Tracking = {
+  kind?: undefined;
   trip_id: number;
   status: string;
   is_live: boolean;
@@ -55,6 +49,8 @@ type Tracking = {
   complaint: { open: boolean; shop_name: string; rider_name: string | null; rider_code: string | null };
 };
 
+type TrackData = Tracking | RideTracking;
+
 const STEPS = [
   { key: "accepted", label: "Rider assigned" },
   { key: "picked_up", label: "Picked up" },
@@ -67,16 +63,6 @@ const STEP_INDEX: Record<string, number> = {
   pending: 0, accepted: 0, picking_up: 0,
   picked_up: 1, delivering: 2, delivered: 3,
 };
-
-function haversineKm(a: LatLng, b: LatLng) {
-  const R = 6371;
-  const dLat = ((b.latitude - a.latitude) * Math.PI) / 180;
-  const dLon = ((b.longitude - a.longitude) * Math.PI) / 180;
-  const la1 = (a.latitude * Math.PI) / 180;
-  const la2 = (b.latitude * Math.PI) / 180;
-  const h = Math.sin(dLat / 2) ** 2 + Math.cos(la1) * Math.cos(la2) * Math.sin(dLon / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(h));
-}
 
 function money(v: string | number | null | undefined) {
   const n = typeof v === "string" ? parseFloat(v) : v ?? 0;
@@ -96,7 +82,7 @@ export default function TrackingView() {
   const params = useSearchParams();
   const code = (params.get("c") || "").trim();
 
-  const [data, setData] = useState<Tracking | null>(null);
+  const [data, setData] = useState<TrackData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [showReport, setShowReport] = useState(false);
@@ -104,7 +90,7 @@ export default function TrackingView() {
 
   const load = useCallback(async () => {
     if (!code) {
-      setError("This link is incomplete. Please open the full link from your SMS.");
+      setError("This link is incomplete. Please open the full link you were sent.");
       setLoading(false);
       return;
     }
@@ -115,7 +101,7 @@ export default function TrackingView() {
         setError(json.message || "This tracking link is not valid.");
         setData(null);
       } else {
-        setData(json.data as Tracking);
+        setData(json.data as TrackData);
         setError(null);
       }
     } catch {
@@ -129,9 +115,12 @@ export default function TrackingView() {
 
   // Poll only while the rider is actually moving. Once the trip is delivered
   // the picture cannot change, and polling a finished delivery is just battery
-  // and data spent on someone else's behalf.
+  // and data spent on someone else's behalf. A ride's link can be shared while
+  // a driver is still being found, which is not live yet but will change.
   useEffect(() => {
-    if (!data?.is_live) return;
+    if (!data) return;
+    const changing = data.is_live || (data.kind === "ride" && data.status === "pending");
+    if (!changing) return;
     timer.current = setTimeout(load, POLL_MS);
     return () => { if (timer.current) clearTimeout(timer.current); };
   }, [data, load]);
@@ -140,7 +129,7 @@ export default function TrackingView() {
     return (
       <div className="flex flex-col items-center justify-center py-24 gap-3">
         <div className="w-8 h-8 rounded-full border-2 border-line border-t-brand animate-spin" />
-        <p className="text-muted text-sm">Finding your delivery…</p>
+        <p className="text-muted text-sm">Finding your trip…</p>
       </div>
     );
   }
@@ -158,6 +147,8 @@ export default function TrackingView() {
       </div>
     );
   }
+
+  if (data.kind === "ride") return <RideTrackingView data={data} code={code} />;
 
   const stepIdx = STEP_INDEX[data.status] ?? 0;
   const cancelled = data.status === "cancelled";
@@ -215,7 +206,7 @@ export default function TrackingView() {
               <p className="text-muted text-sm mt-1">
                 Your rider is about{" "}
                 <span className="text-ink font-semibold">
-                  {distanceKm < 1 ? `${Math.round(distanceKm * 1000)} m` : `${distanceKm.toFixed(1)} km`}
+                  {distanceWords(distanceKm)}
                 </span>{" "}
                 away
                 {data.eta_mins ? <> · roughly {data.eta_mins} min for the whole trip</> : null}
@@ -249,7 +240,7 @@ export default function TrackingView() {
             </div>
             {data.rider_location && data.is_live && (
               <a
-                href={`https://www.google.com/maps/search/?api=1&query=${data.rider_location.latitude},${data.rider_location.longitude}`}
+                href={mapsUrl(data.rider_location)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-line hover:border-brand hover:text-brand-text rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors"
@@ -299,7 +290,17 @@ export default function TrackingView() {
       {/* ── Report an issue ────────────────────────────────────────────────── */}
       {data.complaint.open && (
         showReport ? (
-          <ReportForm code={code} complaint={data.complaint} onCancel={() => setShowReport(false)} />
+          <TrackReportForm
+            code={code}
+            noun="delivery"
+            choices={[
+              ["rider", data.complaint.rider_name ? `The rider (${data.complaint.rider_name})` : "The rider"],
+              // "sender", not "shop": plenty of deliveries come from a person.
+              ["shop", `The sender (${data.complaint.shop_name})`],
+            ]}
+            categories={CATEGORIES}
+            onCancel={() => setShowReport(false)}
+          />
         ) : (
           <button
             onClick={() => setShowReport(true)}
@@ -320,157 +321,5 @@ export default function TrackingView() {
         issue on this link for 7 days.
       </p>
     </div>
-  );
-}
-
-/* ── Complaint form ──────────────────────────────────────────────────────────
-   Every identifier the report needs comes from the token in the URL, so the
-   customer chooses only who and what, and types only what happened. This is
-   also what makes the report trustworthy: nobody can file against a rider or
-   shop they were not actually served by. */
-function ReportForm({
-  code,
-  complaint,
-  onCancel,
-}: {
-  code: string;
-  complaint: Tracking["complaint"];
-  onCancel: () => void;
-}) {
-  const [about, setAbout] = useState<"rider" | "shop">("rider");
-  const [category, setCategory] = useState("late_delivery");
-  const [message, setMessage] = useState("");
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [done, setDone] = useState<string | null>(null);
-  const [err, setErr] = useState<string | null>(null);
-
-  // 16px on phones: iOS Safari zooms the whole page in when a field under 16px
-  // gets focus, and leaves the customer zoomed in after they finish typing.
-  const field =
-    "w-full bg-canvas border border-line rounded-xl px-4 py-3 text-base sm:text-sm text-ink placeholder:text-muted focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all";
-
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
-    if (busy) return;
-    if (message.trim().length < 10) {
-      setErr("Please describe what happened in a little more detail.");
-      return;
-    }
-    setBusy(true);
-    setErr(null);
-    try {
-      const res = await fetch(`${API_URL}/api/track/${encodeURIComponent(code)}/report`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ about, category, message: message.trim(), name: name.trim(), phone: phone.trim() }),
-      });
-      const json = await res.json();
-      if (!res.ok || !json.success) {
-        setErr(json.message || "Could not submit your report.");
-      } else {
-        setDone(String(json.data?.reference ?? ""));
-      }
-    } catch {
-      setErr("We couldn't reach Seaton Swift. Check your connection and try again.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  if (done) {
-    return (
-      <div className="bg-surface border border-line rounded-3xl p-8 text-center shadow-(--shadow-md)">
-        <div className="w-14 h-14 rounded-full bg-brand/10 border border-brand/20 flex items-center justify-center mx-auto mb-4">
-          <svg aria-hidden width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M20 6L9 17l-5-5" />
-          </svg>
-        </div>
-        <h3 className="text-xl font-bold mb-2">Report received</h3>
-        <p className="text-muted text-sm max-w-sm mx-auto">
-          Thank you. Our team has your report{done ? <> (reference <span className="text-ink font-semibold">#{done}</span>)</> : null} and
-          will look into it.
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <form onSubmit={submit} className="bg-surface border border-line rounded-3xl p-6 sm:p-8 shadow-(--shadow-md) flex flex-col gap-5">
-      <div>
-        <h3 className="text-xl font-bold">Report a problem</h3>
-        <p className="text-muted text-sm mt-1">
-          You don&apos;t need any reference numbers — this link already identifies your delivery.
-        </p>
-      </div>
-
-      <div>
-        <span className="text-xs text-muted font-semibold block mb-1.5">This is about</span>
-        <div className="grid grid-cols-2 gap-2">
-          {([
-            ["rider", complaint.rider_name ? `The rider (${complaint.rider_name})` : "The rider"],
-            // "sender", not "shop": plenty of deliveries come from a person.
-            ["shop", `The sender (${complaint.shop_name})`],
-          ] as const).map(([value, label]) => (
-            <button
-              key={value}
-              type="button"
-              onClick={() => setAbout(value)}
-              aria-pressed={about === value}
-              className={`rounded-xl px-4 py-3 text-sm font-semibold border transition-colors text-left ${
-                about === value ? "border-brand text-brand-text bg-brand/5" : "border-line text-muted hover:border-brand/40"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <label htmlFor="category" className="text-xs text-muted font-semibold block mb-1.5">What went wrong?</label>
-        <select id="category" value={category} onChange={(e) => setCategory(e.target.value)} className={field}>
-          {CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
-        </select>
-      </div>
-
-      <div>
-        <label htmlFor="message" className="text-xs text-muted font-semibold block mb-1.5">Tell us what happened</label>
-        <textarea
-          id="message" required rows={5} value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          maxLength={2000}
-          placeholder="Describe the problem in your own words…"
-          className={`${field} resize-none`}
-        />
-      </div>
-
-      <div className="grid sm:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="name" className="text-xs text-muted font-semibold block mb-1.5">Your name (optional)</label>
-          <input id="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Kwame Mensah" className={field} />
-        </div>
-        <div>
-          <label htmlFor="phone" className="text-xs text-muted font-semibold block mb-1.5">Phone to reach you (optional)</label>
-          <input id="phone" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="024 000 0000" className={field} />
-        </div>
-      </div>
-      <p className="text-muted text-xs -mt-2">
-        Both optional. We use them only to contact you about this report. See our{" "}
-        <a href="/privacy-policy" className="text-brand-text font-semibold hover:underline">Privacy Policy</a>.
-      </p>
-
-      {err && <p role="alert" className="text-danger-text text-sm font-medium">{err}</p>}
-
-      <div className="flex gap-3">
-        <button type="button" onClick={onCancel} className="flex-1 border border-line hover:border-brand rounded-xl py-3.5 text-sm font-semibold text-muted hover:text-ink transition-colors">
-          Cancel
-        </button>
-        <button type="submit" disabled={busy} className="flex-[2] bg-brand-fill hover:bg-brand-fill-hover disabled:opacity-60 text-brand-ink font-semibold py-3.5 rounded-xl text-sm transition-all shadow-(--shadow-brand)">
-          {busy ? "Sending…" : "Submit report"}
-        </button>
-      </div>
-    </form>
   );
 }

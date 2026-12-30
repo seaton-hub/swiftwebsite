@@ -65,7 +65,7 @@ export default function AboutPage() {
                 We saw restaurants losing orders. Pharmacies struggling to deliver medicine. Online sellers watching customers cancel because delivery was too slow or too expensive. The problem was never a lack of riders. Ghana has thousands of motorcycle riders. The problem was the absence of a reliable, connected platform.
               </p>
               <p className="text-muted leading-relaxed">
-                Seaton Swift is our answer: a delivery marketplace connecting shops directly to verified, trained riders, with live tracking, transparent pricing, and riders paid at every drop-off. We launched first in the Ashanti Region, and we are building the infrastructure for last-mile delivery across Ghana.
+                Seaton Swift is our answer: a delivery marketplace connecting shops directly to verified, trained riders, with live tracking, transparent pricing, and riders paid at every drop-off. We launched first in the Ashanti Region, and we are building the infrastructure for last-mile delivery across Ghana. Now Seaton Swift moves people too: book a car, an Okada or a Pragya in the same app you send deliveries from.
               </p>
             </div>
           </ScrollReveal>
@@ -167,7 +167,7 @@ export default function AboutPage() {
             <div className="bg-brand-fill rounded-3xl p-10 md:p-14 text-center relative overflow-hidden sheen">
               <div className="relative">
                 <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-ink mb-3">Be part of the network</h2>
-                <p className="text-brand-ink mb-8 max-w-md mx-auto">Whether you run a shop or ride a bike, there&apos;s a place for you on Seaton Swift.</p>
+                <p className="text-brand-ink mb-8 max-w-md mx-auto">Whether you run a shop, need a ride or drive for a living, there&apos;s a place for you on Seaton Swift.</p>
                 <div className="flex flex-col sm:flex-row gap-3.5 justify-center">
                   <Link href="/for-shops" className="inline-flex items-center justify-center bg-[#14161C] hover:bg-[#23262E] text-white font-semibold px-7 py-3.5 rounded-xl text-sm transition-colors border border-white/15">
                     Get Started as a Shop

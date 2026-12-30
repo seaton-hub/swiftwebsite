@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import TrackingView from "@/components/TrackingView";
 
-/* Customer-facing delivery tracking, reached from the link in the pickup SMS.
+/* Customer-facing tracking, reached from the link in the pickup SMS, or a
+   ride's Share trip link and the SMS to someone booked for (a ride view).
 
    noindex/nofollow, and /t is disallowed in robots.ts: a tracking URL carries a
    delivery address behind its token, and one of these in a search result is a
    leaked address. */
 export const metadata: Metadata = {
-  title: "Track your delivery | Seaton Swift",
-  description: "Follow your Seaton Swift delivery and report any issue with your order.",
+  title: "Follow your trip | Seaton Swift",
+  description: "Follow your Seaton Swift delivery or ride, and report any problem.",
   robots: { index: false, follow: false },
 };
 
@@ -28,7 +29,7 @@ export default function TrackPage() {
           fallback={
             <div className="flex flex-col items-center justify-center py-24 gap-3">
               <div className="w-8 h-8 rounded-full border-2 border-line border-t-brand animate-spin" />
-              <p className="text-muted text-sm">Finding your delivery…</p>
+              <p className="text-muted text-sm">Finding your trip…</p>
             </div>
           }
         >

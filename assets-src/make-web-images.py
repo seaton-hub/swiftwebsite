@@ -31,6 +31,7 @@ JOBS = [
     ("rider-kumasi.jpg",    "hero/rider.webp",           WIDE, 0.50, 0.38, False),
     ("aboboyaa-market.jpg", "hero/carry.webp",           WIDE, 0.50, 0.42, False),
     ("sofa-move.jpg",       "hero/move.webp",            WIDE, 0.50, 0.50, False),
+    ("ride-car.png",        "hero/ride.webp",            WIDE, 0.55, 0.50, False),
 
     # Home page gallery ("Seaton Swift in motion"), in slide order.
     ("shop-counter.jpg",    "gallery/shop-counter.webp", WIDE, 0.50, 0.42, True),
@@ -42,11 +43,15 @@ JOBS = [
     ("macho.jpg",           "gallery/macho.webp",        WIDE, 0.50, 0.55, True),
     ("home-move.jpg",       "gallery/home-move.webp",    WIDE, 0.50, 0.53, True),
     ("office-move.jpg",     "gallery/office-move.webp",  WIDE, 0.50, 0.50, True),
+    ("ride-check.png",      "gallery/ride-check.webp",   WIDE, 0.55, 0.45, True),
 
     # PageHero photo cards on the inner pages.
     ("rider-recruit.jpg",   "gallery/page-riders.webp",  CARD, 0.00, 0.50, True),
     ("pharmacy.jpg",        "gallery/page-shops.webp",   CARD, 0.50, 0.56, True),
     ("market-load.jpg",     "gallery/page-about.webp",   CARD, 0.50, 0.60, True),
+    # Rides lead with the car (Richmond, 29 Dec 2026). ride-okada.png is kept
+    # in photos/ for later use.
+    ("ride-check.png",      "gallery/page-rides.webp",   CARD, 0.50, 0.45, True),
 ]
 
 

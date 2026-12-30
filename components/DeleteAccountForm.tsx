@@ -111,15 +111,19 @@ export default function DeleteAccountForm() {
               type="button"
               onClick={() => setRole(r)}
               aria-pressed={role === r}
-              className={`py-3 rounded-xl text-sm font-semibold border transition-colors ${
+              className={`py-3 px-2 rounded-xl text-sm font-semibold border transition-colors ${
                 role === r
                   ? "border-brand bg-brand/10 text-ink"
                   : "border-line bg-canvas-deep text-muted hover:border-muted"
               }`}
             >
-              {/* The app is Swift Merchant, and plenty of its users have no
-                  shop. The value sent is still "shop", the account's role. */}
-              {r === "rider" ? "Rider (Seaton Swift)" : "Merchant (Swift Merchant)"}
+              {/* People know the app they use, so its name leads; who it is
+                  for sits under it. Plenty of Seaton Swift users have no shop:
+                  the value sent is still "shop", the account's role. */}
+              <span className="block">{r === "rider" ? "Seaton Pro" : "Seaton Swift"}</span>
+              <span className="block text-xs font-normal mt-0.5">
+                {r === "rider" ? "Riders and drivers" : "Shops and passengers"}
+              </span>
             </button>
           ))}
         </div>

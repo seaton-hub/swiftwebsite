@@ -31,6 +31,7 @@ type Slide = { key: string; src?: string; scene: string };
 // Ordered to tell the three-service story: Swift → Swift → riders → Carry → Move.
 const slides: Slide[] = [
   { key: "s1", src: "/hero/road.webp", scene: "linear-gradient(135deg,#E8402A 0%,#B4291A 100%)" },
+  { key: "ride", src: "/hero/ride.webp", scene: "linear-gradient(135deg,#2A2D36 0%,#14161C 100%)" },
   { key: "s2", src: "/hero/food.webp", scene: "linear-gradient(135deg,#23262E 0%,#111318 100%)" },
   { key: "s3", src: "/hero/rider.webp", scene: "linear-gradient(135deg,#E8402A 0%,#8F1F13 100%)" },
   { key: "s4", src: "/hero/carry.webp", scene: "linear-gradient(135deg,#2A2D36 0%,#14161C 100%)" },

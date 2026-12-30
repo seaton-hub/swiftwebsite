@@ -36,6 +36,7 @@ const slides: Slide[] = [
   { key: "shop-pickup", image: "/gallery/shop-counter.webp", title: "Picked up from your shop", caption: "Your rider arrives, collects the order, and is on the road in minutes." },
   { key: "food", image: "/gallery/food.webp", title: "Hot food, still hot", caption: "Meals and everyday parcels delivered straight to the customer's door." },
   { key: "doorstep", image: "/gallery/doorstep.webp", title: "Right to the doorstep", caption: "Fast, safe hand-offs your customers can count on, every time." },
+  { key: "ride", image: "/gallery/ride-check.webp", title: "Rides, right to you", caption: "Your driver pulls up, and you check the car and the plate before you get in." },
   { key: "riders", image: "/gallery/on-the-road.webp", title: "Riders on every street", caption: "Verified riders online and ready across the Ashanti Region, all day." },
   { key: "market", image: "/gallery/market.webp", title: "Market runs, sorted", caption: "Aboboyaa tricycles hauling sacks and bulk stock across town." },
   { key: "students", image: "/gallery/students.webp", title: "Student loads, carried", caption: "Chop box, trunk and mattress on one aboboyaa. Ask for help loading when you book." },

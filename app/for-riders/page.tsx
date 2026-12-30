@@ -7,12 +7,12 @@ import PageHero from "@/components/PageHero";
 import Steps from "@/components/Steps";
 import StoreButtons from "@/components/StoreButtons";
 import Link from "next/link";
-import { SERVICES, SUPPORT_EMAIL } from "@/lib/site";
+import { RIDE_COMMISSION, RIDES, SERVICES, SUPPORT_EMAIL } from "@/lib/site";
 import { faqSchema, breadcrumbSchema } from "@/lib/seo";
 
-const title = "Become a Delivery Rider in Ghana | Seaton Swift";
+const title = "Become a Rider or Driver in Ghana | Seaton Swift";
 const description =
-  "Turn your motorcycle into a business. Flexible hours, no boss, and you keep up to 90% of every fare, and commission starts at just 10%.";
+  "Deliver, give rides or both. Turn your motorbike, pragya or car into a business with flexible hours, and keep up to 90% of every fare.";
 
 export const metadata: Metadata = {
   title,
@@ -46,8 +46,8 @@ const perks = [
 ];
 
 const joinSteps = [
-  { title: "Download the App", desc: "Install Seaton Swift on Android or iPhone and tap 'Sign up'." },
-  { title: "Submit Your Documents", desc: "Upload your Ghana Card, valid riding licence, and a photo of your bike with its registration plate." },
+  { title: "Download the App", desc: "Install Seaton Pro on Android or iPhone and tap 'Sign up'." },
+  { title: "Submit Your Documents", desc: "Upload your Ghana Card, your licence and a photo of your vehicle with its registration plate. To give rides, add your commercial licence and the vehicle's insurance and roadworthy." },
   { title: "Get Verified", desc: "Our team reviews your documents within 24 hours. You'll get a notification once approved." },
   { title: "Attend a Brief Orientation", desc: "A short online or in-person session (under 1 hour) covering platform rules, safety, and handling deliveries." },
   { title: "Go Online and Start Earning", desc: "Tap 'Go Online', accept your first delivery, and collect your fee at drop-off." },
@@ -55,8 +55,9 @@ const joinSteps = [
 
 const requirements = [
   "Valid Ghana Card (National ID)",
-  "Valid motorcycle riding licence",
-  "Roadworthy motorcycle or vehicle",
+  "A valid licence for your vehicle (a commercial licence for rides)",
+  "Roadworthy motorcycle, pragya or car",
+  "Insurance and a roadworthy certificate, for rides",
   "A working Android or iPhone smartphone",
   "A Mobile Money wallet for weekly commission",
   "Minimum age: 18 years",
@@ -76,19 +77,21 @@ const faq: FAQItem[] = [
   { q: "What do I need to sign up?", a: "Your Ghana Card and its number, your licence number if your vehicle needs a licence, a photo of your vehicle and its registration number, and a photo of yourself holding your Ghana Card. The last one is checked once, by our team, to confirm you are the person on the card. It is never shown to shops or customers." },
   { q: "Can I register more than one account?", a: "No. One Ghana Card, one rider account. A vehicle registration number can also only sit on one account at a time. If you own more than one vehicle you do not need another account. Add them all to the same one and switch between them in My Vehicles." },
   { q: "I bought a vehicle that is already registered to another rider. What do I do?", a: "Contact us with the registration document in your name and we will transfer the number to you. You do not need the previous owner to do anything, though they can also remove it from their own account." },
-  { q: "Is there a weekly commission or subscription fee?", a: `There are no upfront fees or subscriptions. Riders pay a commission of ${SERVICES.swift.commission}% of each delivery fee on Swift deliveries (${SERVICES.carry.commission}% on Carry and Move). It adds up during the week and is due every Monday by 8:00 AM. You pay it via Mobile Money from the Earnings tab, and you can pay at any time during the week.` },
+  { q: "Can I give rides as well as deliveries?", a: "Yes. Each vehicle can take Swift deliveries, rides or both. On your Home screen, tap the SWIFT and RIDE tags on the Online card to choose. The first time you turn one on for a vehicle, the app explains how it works and asks you to agree. To give rides, upload your commercial licence and the vehicle's insurance and roadworthy in Profile, then Vehicles & Documents. Our team checks them before your first ride offer." },
+  { q: "How are rides paid?", a: "In cash. At the end of the ride, the passenger pays you the fare shown in your app." },
+  { q: "Is there a weekly commission or subscription fee?", a: `There are no upfront fees or subscriptions. Riders pay a commission of ${SERVICES.swift.commission}% of each delivery fee on Swift deliveries (${SERVICES.carry.commission}% on Carry and Move), and ${RIDE_COMMISSION}% of each ride fare. It adds up during the week and is due every Monday by 8:00 AM. You pay it via Mobile Money from the Earnings tab, and you can pay at any time during the week.` },
   { q: "What happens if I don't pay commission on time?", a: "You get a reminder on Friday, Saturday and Sunday, and a final warning, including an SMS, early on Monday morning. If your commission is still unpaid at 8:00 AM on Monday, your account is suspended: you cannot go online or accept trips. You can still sign in. Open the Earnings tab and pay via Mobile Money, and your account is reactivated as soon as the full balance is cleared." },
   { q: "How do I go online and start receiving trips?", a: "On the Home tab, tap the large round button to go online. Your account must be approved and all your documents uploaded first." },
   { q: "Can I accept or decline an offer without opening the app?", a: "Yes. On iPhone, a new offer shows on your lock screen with Accept and Decline. You can also press and hold the offer's notification, then tap Accept or Decline. On Android, tap Accept or Decline on the floating offer card, or on the offer's notification. Accept opens the app on the delivery, and your phone may ask you to unlock it first. Decline passes the offer on without opening the app." },
   {
-    q: "What is the Seaton Swift card on my iPhone's lock screen?",
-    a: "While you are online, Seaton Swift keeps a card on your lock screen, and in the Dynamic Island on iPhones that have one. It shows each new offer with Accept and Decline, then the steps of your delivery. The first time, your iPhone asks whether to allow it: tap Allow (or Always Allow). If you tapped Don't Allow, open Settings, then Apps, then Seaton Swift, tap Live Activities and turn it on. On iOS 17, Seaton Swift is in the main Settings list. Accept and Decline on the card need iOS 17 or later. If the card turns grey, open the app to keep getting offers.",
+    q: "What is the Seaton Pro card on my iPhone's lock screen?",
+    a: "While you are online, Seaton Pro keeps a card on your lock screen, and in the Dynamic Island on iPhones that have one. It shows each new offer with Accept and Decline, then the steps of your delivery. The first time, your iPhone asks whether to allow it: tap Allow (or Always Allow). If you tapped Don't Allow, open Settings, then Apps, then Seaton Pro, tap Live Activities and turn it on. On iOS 17, Seaton Pro is in the main Settings list. Accept and Decline on the card need iOS 17 or later. If the card turns grey, open the app to keep getting offers.",
     steps: [
       {
         title: "What the card looks like",
         items: [
-          { text: "While you are online, the card shows on your lock screen.", img: "/faq/la-card-online.png", alt: "The Seaton Swift card on an iPhone lock screen, saying Online, waiting for offers", w: 360, h: 94 },
-          { text: "A new offer shows on it with Decline and Accept.", img: "/faq/la-card-offer.png", alt: "A new offer on the Seaton Swift card, with Decline and Accept buttons", w: 360, h: 181 },
+          { text: "While you are online, the card shows on your lock screen.", img: "/faq/la-card-online.png", alt: "The Seaton Pro card on an iPhone lock screen, saying Online, waiting for offers", w: 360, h: 94 },
+          { text: "A new offer shows on it with Decline and Accept.", img: "/faq/la-card-offer.png", alt: "A new offer on the Seaton Pro card, with Decline and Accept buttons", w: 360, h: 181 },
         ],
       },
       {
@@ -96,8 +99,8 @@ const faq: FAQItem[] = [
         numbered: true,
         items: [
           { text: "Open Settings and tap Apps.", img: "/faq/la-step1-apps.png", alt: "iPhone Settings, with Apps ringed", w: 360, h: 112 },
-          { text: "Tap Seaton Swift.", img: "/faq/la-step2-seaton.png", alt: "The Apps list in Settings, with Seaton Swift ringed", w: 360, h: 135 },
-          { text: "Tap Live Activities.", img: "/faq/la-step3-row.png", alt: "Seaton Swift in Settings, with Live Activities ringed", w: 360, h: 112 },
+          { text: "Tap Seaton Pro.", img: "/faq/la-step2-seaton.png", alt: "The Apps list in Settings, with Seaton Pro ringed", w: 360, h: 135 },
+          { text: "Tap Live Activities.", img: "/faq/la-step3-row.png", alt: "Seaton Pro in Settings, with Live Activities ringed", w: 360, h: 112 },
           { text: "Turn on Live Activities.", img: "/faq/la-step4-on.png", alt: "The Live Activities switch, turned on", w: 360, h: 112 },
         ],
       },
@@ -105,16 +108,16 @@ const faq: FAQItem[] = [
   },
   {
     q: "I use Do Not Disturb on my iPhone. Will I still get offers?",
-    a: "Yes, once you let Seaton Swift through. Open Settings, then Focus, then Do Not Disturb. Tap Apps, then Allow Notifications From, tap +, and choose Seaton Swift. Do the same for any other Focus you use while you are online, such as Driving. Offers then show and ring as usual.",
+    a: "Yes, once you let Seaton Pro through. Open Settings, then Focus, then Do Not Disturb. Tap Apps, then Allow Notifications From, tap +, and choose Seaton Pro. Do the same for any other Focus you use while you are online, such as Driving. Offers then show and ring as usual.",
     steps: [
       {
-        title: "Let Seaton Swift through Do Not Disturb",
+        title: "Let Seaton Pro through Do Not Disturb",
         numbered: true,
         items: [
           { text: "Open Settings and tap Focus.", img: "/faq/dnd-step1-focus.png", alt: "iPhone Settings, with Focus ringed", w: 360, h: 112 },
           { text: "Tap Do Not Disturb.", img: "/faq/dnd-step2-dnd.png", alt: "The Focus list, with Do Not Disturb ringed", w: 360, h: 112 },
           { text: "Under Allow Notifications, tap Apps.", img: "/faq/dnd-step3-apps.png", alt: "Do Not Disturb settings, with Apps ringed under Allow Notifications", w: 360, h: 159 },
-          { text: "Tap Allow Notifications From, tap +, and choose Seaton Swift.", img: "/faq/dnd-step4-allow.png", alt: "Allow Notifications From chosen, with Seaton Swift added after tapping the plus button", w: 360, h: 290 },
+          { text: "Tap Allow Notifications From, tap +, and choose Seaton Pro.", img: "/faq/dnd-step4-allow.png", alt: "Allow Notifications From chosen, with Seaton Pro added after tapping the plus button", w: 360, h: 290 },
         ],
       },
     ],
@@ -140,9 +143,9 @@ export default function ForRidersPage() {
 
       <PageHero
         badge="For Riders"
-        title="Turn your bike into a"
+        title="Turn your bike or car into a"
         accent="business."
-        subtitle="Earn on your own schedule. No boss, no fixed hours. Just you, your bike, and steady work from shops across Ghana."
+        subtitle="Earn on your own schedule. No boss, no fixed hours. Take deliveries from shops, give rides to passengers, or both."
         image="/gallery/page-riders.webp"
         imageAlt="A smiling Seaton Swift rider on his red motorbike on a Kumasi street, checking his phone"
         chip={{ label: "You keep up to", value: "90%" }}
@@ -189,6 +192,48 @@ export default function ForRidersPage() {
         </div>
       </section>
 
+      {/* ── RIDES ── */}
+      <section id="rides" className="pb-20 scroll-mt-24">
+        <div className="max-w-6xl mx-auto px-5">
+          <ScrollReveal>
+            <div className="text-center mb-14">
+              <span className="text-brand-text text-xs font-semibold uppercase tracking-widest">Drive with us</span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold mt-2">Give rides, deliver, or both</h2>
+              <p className="text-muted mt-3 max-w-xl mx-auto">Choose what each vehicle takes, and change it any time from your Home screen.</p>
+            </div>
+          </ScrollReveal>
+          <div className="grid md:grid-cols-3 gap-5 mb-8">
+            {(Object.keys(RIDES) as (keyof typeof RIDES)[]).map((k) => (
+              <ScrollReveal key={k}>
+                <div className="bg-surface border border-line rounded-2xl p-7 h-full">
+                  <span className="text-brand-text text-[11px] font-bold tracking-widest uppercase">{RIDES[k].kind}</span>
+                  <h3 className="text-lg font-bold mt-1 mb-2">{RIDES[k].name}</h3>
+                  <p className="text-muted text-sm leading-relaxed">Rides and Swift deliveries.</p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+          <ScrollReveal>
+            <div className="grid sm:grid-cols-2 gap-x-10 gap-y-4 bg-canvas-deep border border-line rounded-2xl p-7 sm:p-9">
+              {[
+                { t: `${RIDE_COMMISSION}% commission on rides`, d: "Settled once a week with your deliveries." },
+                { t: "Passengers pay cash", d: "Collect the fare shown in your app at the end of the ride." },
+                { t: "Papers checked once", d: "Your commercial licence, plus insurance and roadworthy for the vehicle, checked by our team before your first ride." },
+                { t: "Safety on every ride", d: "Safety and Call 112 are on your trip screen from pickup to drop-off." },
+              ].map((r) => (
+                <div key={r.t} className="flex gap-3">
+                  <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 mt-0.5"><path d="M20 6L9 17l-5-5" /></svg>
+                  <div>
+                    <p className="font-semibold text-ink text-sm">{r.t}</p>
+                    <p className="text-muted text-sm leading-relaxed mt-0.5">{r.d}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
       {/* ── EARNINGS CALCULATOR ── */}
       <section id="earnings" className="py-24 bg-canvas-deep scroll-mt-24">
         <div className="max-w-6xl mx-auto px-5">
@@ -230,7 +275,7 @@ export default function ForRidersPage() {
                 <div className="relative flex flex-col h-full">
                   <p className="text-xs uppercase tracking-widest font-semibold opacity-95 mb-2">What you keep</p>
                   <p className="text-6xl font-extrabold leading-none mb-2">90%</p>
-                  <p className="text-sm opacity-95 mb-7">of every Swift fare, commission starts at just {SERVICES.swift.commission}%</p>
+                  <p className="text-sm opacity-95 mb-7">of every Swift and ride fare, commission starts at just {SERVICES.swift.commission}%</p>
 
                   <div className="space-y-3 border-t border-white/25 pt-6 mt-auto">
                     {[

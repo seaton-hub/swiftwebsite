@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# the app screens' check copies (assets-src/screens/make-screens.js)
+/assets-src/screens/out/
+
 # production
 /build
 

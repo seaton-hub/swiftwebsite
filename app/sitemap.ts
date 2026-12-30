@@ -17,6 +17,7 @@ const LAST_MODIFIED = new Date("2026-10-11");
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     { path: "/", priority: 1.0 },
+    { path: "/rides", priority: 0.9 },
     { path: "/for-shops", priority: 0.9 },
     { path: "/for-riders", priority: 0.9 },
     { path: "/download", priority: 0.8 },
